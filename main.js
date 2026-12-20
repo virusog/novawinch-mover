@@ -71,9 +71,9 @@ $('#specs').onclick=()=>{$('#compare').open=true};
 $('.print').onclick=()=>window.print();
 const shop=$('#shop');
 const variants=[
-  {name:'Mini Mover 3',sku:'W2335',slug:'w2335-minimover-elektricheskoe-podkatnoe-koleso-12v-dlya-pritsepa'},
-  {name:'Mini Mover 3 Plus',sku:'W2419',slug:'w2419-minimover-elektricheskoe-podkatnoe-koleso-12v-s-podemom-pri-transportirovke'},
-  {name:'MAX Mover',sku:'W2338'}
+  {name:'Mini Mover 3',sku:'W2335',ozon:'https://www.ozon.ru/product/podkatnoe-koleso-elektricheskoe-muver-novawinch-dlya-pritsepa-12v-3230018395/',slug:'w2335-minimover-elektricheskoe-podkatnoe-koleso-12v-dlya-pritsepa'},
+  {name:'Mini Mover 3 Plus',sku:'W2419',ozon:'https://www.ozon.ru/product/elektricheskoe-podkatnoe-koleso-muver-dlya-kempinga-povorotnoe-4567347885/',slug:'w2419-minimover-elektricheskoe-podkatnoe-koleso-12v-s-podemom-pri-transportirovke'},
+  {name:'MAX Mover',sku:'W2338',slug:'w2338-elektricheskoe-podkatnoe-koleso-dlya-pritsepa-max-mov'}
 ];
 let active=0;
 function selectModel(index) {
@@ -83,11 +83,14 @@ function selectModel(index) {
   $('.selection img').src=document.querySelectorAll('.thumbs button:first-child img')[index].src;
   $('.selection b').textContent=v.name;
   $('.selection span').textContent='Артикул '+v.sku;
-  $('.direct').textContent=v.slug?'Открыть на Winches.ru':'Уточнить наличие на Winches.ru';
-  $('.direct').href=!v.slug?'https://winches.ru/kontakty/':'https://winches.ru/catalog/elektrooborudovanie-dopolnitelnoe/'+v.slug+'/';
-  const query=encodeURIComponent((v.slug?'Minimover ':'Novawinch MAX Mover ')+v.sku);
-  $('.markets a:first-child').href='https://www.ozon.ru/search/?text='+query;
-  $('.markets a:last-child').href='https://market.yandex.ru/search?text='+query;
+  $('.direct').href='https://winches.ru/catalog/elektrooborudovanie-dopolnitelnoe/'+v.slug+'/';
+  const market=$('.ozon',shop);
+  $('.markets',shop).style.display=v.ozon?'flex':'none';
+  if(v.ozon)market.href=v.ozon;
+  else market.removeAttribute('href');
+  $('.stock',shop).textContent=v.ozon
+    ? 'Актуальные цены, наличие и условия доставки смотрите в карточке товара.'
+    : 'Проверьте наличие MAX Mover в карточке на Winches.ru. Если товара нет на складе, там можно оставить заявку.';
 }
 for (const tab of shop.querySelectorAll('[data-id]')) tab.onclick=()=>selectModel(Number(tab.dataset.id));
 for (const button of document.querySelectorAll('[data-buy]')) button.onclick=()=>{

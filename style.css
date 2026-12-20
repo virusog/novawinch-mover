@@ -115,7 +115,9 @@ dialog h2{font-size:32px}
 .selection span,dialog p{font-size:14px;color:#626262}
 .markets{margin:10px 0 20px}
 .markets a{display:grid;place-items:center;text-align:center}
-.markets a:hover{background:#ddd}
+.markets .ozon{background:#005bff;color:white;font-size:15px;min-height:52px;text-transform:uppercase;letter-spacing:.04em}
+.markets .ozon:hover{background:#0044c8}
+.stock{margin-top:18px}
 @media(max-width:1160px){
 .wrap{width:91%}.nav nav{gap:16px}.nav nav a{font-size:11px}.find{padding:0 15px}.brand{width:155px}
 .metrics .wrap>div{padding-inline:16px}.btn{padding-inline:21px}.models .actions{gap:18px}.more{font-size:14px}
